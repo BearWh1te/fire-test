@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прикурят и соседи - Магазин фейерверков</title>
+    <style>
+        /* Общие стили */
+        :root {
+            --primary-color: #FF4500; /* Оранжево-красный */
+            --secondary-color: #FF8C00; /* Темно-оранжевый */
+            --glow-color: #FFD700; /* Золотой для свечения */
+            --dark-color: #121212; /* Еще более темный фон для контраста */
+            --light-color: #f4f4f4;
+            --spark-color: #FFFFFF; /* Яркий цвет для ядра искры */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--light-color);
+            background-color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Плавная прокрутка */
+        }
+        
+        /* === КОНТРАСТНАЯ АНИМАЦИЯ ФОНА === */
+        .animation-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            /* Ядро искры сделали максимально ярким для контраста */
+            background-color: var(--spark-color);
+            border-radius: 50%;
+            opacity: 0;
+            /* Свечение оставили теплым */
+            box-shadow: 0 0 8px var(--primary-color), 0 0 12px var(--secondary-color), 0 0 16px var(--primary-color);
+            animation: fall 10s linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(var(--x-start));
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) translateX(var(--x-end));
+                opacity: 0;
+            }
+        }
+        
+        /* Параметры частиц для случайности */
+        .particle:nth-child(1) { width: 3px; height: 3px; --x-start: 10vw; --x-end: 15vw; animation-duration: 7s; animation-delay: -1s; }
+        .particle:nth-child(2) { width: 2px; height: 2px; --x-start: 20vw; --x-end: 18vw; animation-duration: 9s; animation-delay: -3s; }
+        .particle:nth-child(3) { width: 4px; height: 4px; --x-start: 30vw; --x-end: 35vw; animation-duration: 6s; animation-delay: -5s; }
+        .particle:nth-child(4) { width: 3px; height: 3px; --x-start: 40vw; --x-end: 38vw; animation-duration: 10s; animation-delay: -2s; }
+        .particle:nth-child(5) { width: 2px; height: 2px; --x-start: 50vw; --x-end: 55vw; animation-duration: 11s; animation-delay: -7s; }
+        .particle:nth-child(6) { width: 4px; height: 4px; --x-start: 60vw; --x-end: 58vw; animation-duration: 5s; animation-delay: -3.5s; }
+        .particle:nth-child(7) { width: 3px; height: 3px; --x-start: 70vw; --x-end: 75vw; animation-duration: 8s; animation-delay: -4s; }
+        .particle:nth-child(8) { width: 2px; height: 2px; --x-start: 80vw; --x-end: 78vw; animation-duration: 12s; animation-delay: -6s; }
+        .particle:nth-child(9) { width: 4px; height: 4px; --x-start: 90vw; --x-end: 95vw; animation-duration: 6s; animation-delay: -8s; }
+        .particle:nth-child(10) { width: 3px; height: 3px; --x-start: 95vw; --x-end: 90vw; animation-duration: 11s; animation-delay: -9s; }
+        .particle:nth-child(11) { width: 2px; height: 2px; --x-start: 5vw; --x-end: 10vw; animation-duration: 13s; animation-delay: -10s; }
+        .particle:nth-child(12) { width: 4px; height: 4px; --x-start: 25vw; --x-end: 30vw; animation-duration: 7s; animation-delay: -11s; }
+        .particle:nth-child(13) { width: 3px; height: 3px; --x-start: 15vw; --x-end: 20vw; animation-duration: 9s; animation-delay: -5s; }
+        .particle:nth-child(14) { width: 4px; height: 4px; --x-start: 35vw; --x-end: 30vw; animation-duration: 8s; animation-delay: -6s; }
+        .particle:nth-child(15) { width: 2px; height: 2px; --x-start: 55vw; --x-end: 60vw; animation-duration: 14s; animation-delay: -8s; }
+
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        /* Навигация */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .navbar ul li a {
+            color: var(--light-color);
+            padding: 0.75rem;
+            margin: 0 0.25rem;
+            text-decoration: none;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .navbar ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Главный раздел */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 69, 0, 0.5);
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 140, 0, 0.7);
+        }
+
+        /* Секции */
+        section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* О компании */
+        #about p {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* Продукты */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: #2a2a2a;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .product-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Контакты */
+        #contact .contact-info {
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        #contact .contact-info p {
+            margin-bottom: 1rem;
+        }
+
+        /* Адаптивность */
+        @media(max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .navbar .container {
+                flex-direction: column;
+            }
+
+            .navbar .logo {
+                margin-bottom: 1rem;
+            }
+
+            .navbar ul {
+                padding: 0;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .navbar ul li a {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animation-wrapper">
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <nav class="navbar">
+        <div class="container">
+            <a href="#hero" class="logo">Прикурят и соседи</a>
+            <ul>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#products">Фейерверки</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="hero" class="hero">
+        <!-- === НОВЫЙ СЛОГАН === -->
+        <h1>Сделаем вашу ночь ярче. <br>А сон соседей — короче.</h1>
+        <p>Наши фейерверки — лучшее средство от тишины!</p>
+        <a href="#products" class="btn">Выбрать орудие праздника</a>
+    </header>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Наша громкая история</h2>
+            <p>
+                Все началось с простого желания сделать мир ярче. И громче. Очень громче. Мы прошли путь от "ой, кажется, это было слишком" до "вау, давайте еще раз!". Наша миссия — доставлять радость и немного контролируемого хаоса на ваши праздники. Мы верим, что хороший фейерверк — это тот, о котором говорят все соседи. Желательно, с восторгом.
+            </p>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Наши хиты продаж</h2>
+            <div class="product-grid">
+                <!-- Товар 1 -->
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Бабах" alt="Фейерверк 1">
+                    <h3>"Соседский будильник"</h3>
+                    <p>Разбудит всех в радиусе километра. Кофе не понадобится.</p>
+                </div>
+                <!-- Товар 2 -->
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Тыдыщ" alt="Фейерверк 2">
+                    <h3>"Семейный переполох"</h3>
+                    <p>Идеально для тех, кто считает, что на семейных праздниках слишком тихо.</p>
+                </div>
+                <!-- Товар 3 -->
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Бум" alt="Фейерверк 3">
+                    <h3>"Свадебный переполох"</h3>
+                    <p>Заглушит крики "Горько!" и любые сомнения родственников.</p>
+                </div>
+                <!-- Товар 4 -->
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Шарах" alt="Фейерверк 4">
+                    <h3>"Корпоративный тимбилдинг"</h3>
+                    <p>Ничто так не сближает коллектив, как совместный запуск салюта.</p>
+                </div>
+                <!-- Товар 5 -->
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Хлоп" alt="Фейерверк 5">
+                    <h3>"Детский восторг"</h3>
+                    <p>Безопасно, ярко и достаточно громко, чтобы дети забыли про планшеты.</p>
+                </div>
+                 <!-- Товар 6 -->
+                 <div class="product-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Дыщ-дыщ" alt="Фейерверк 6">
+                    <h3>"Новогодний Апокалипсис"</h3>
+                    <p>После этого салюта бой курантов покажется вам шёпотом.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Заходите на огонёк</h2>
+            <div class="contact-info">
+                <p><strong>Адрес:</strong> г. Где-то, ул. Большая Бабаха, д. 1</p>
+                <p><strong>Часы работы:</strong> Пн-Сб: 10:00 - 20:00 (в новогоднюю ночь - до последнего клиента)</p>
+                <p><strong>Телефон:</strong> +7 (800) 555-35-35 (звонить громко)</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
