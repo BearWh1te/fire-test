@@ -33,13 +33,13 @@
             padding: 0;
         }
 
-        body {
-            font-family: 'Roboto', sans-serif;
-            line-height: 1.6;
-            color: var(--light-color);
-            background-color: var(--dark-color);
-            overflow-x: hidden;
-        }
+    body {
+        font-family: 'Roboto', sans-serif;
+        line-height: 1.6;
+        color: var(--light-color);
+        background: linear-gradient(to bottom, #000000, #000011, #000022);
+        overflow-x: hidden;
+    }
 
         html {
             scroll-behavior: smooth; /* Плавная прокрутка */
@@ -111,6 +111,26 @@
         .particle:nth-child(28) { width: 3px; height: 3px; --x-start: 35vw; --x-end: 32vw; animation-duration: 14s; animation-delay: -14s; }
         .particle:nth-child(29) { width: 4px; height: 4px; --x-start: 45vw; --x-end: 48vw; animation-duration: 8s; animation-delay: -15s; }
         .particle:nth-child(30) { width: 2px; height: 2px; --x-start: 55vw; --x-end: 52vw; animation-duration: 12s; animation-delay: -16s; }
+        .particle:nth-child(31) { width: 3px; height: 3px; --x-start: 65vw; --x-end: 68vw; animation-duration: 10s; animation-delay: -17s; }
+        .particle:nth-child(32) { width: 4px; height: 4px; --x-start: 75vw; --x-end: 72vw; animation-duration: 8s; animation-delay: -18s; }
+        .particle:nth-child(33) { width: 2px; height: 2px; --x-start: 85vw; --x-end: 88vw; animation-duration: 14s; animation-delay: -19s; }
+        .particle:nth-child(34) { width: 3px; height: 3px; --x-start: 45vw; --x-end: 42vw; animation-duration: 9s; animation-delay: -20s; }
+        .particle:nth-child(35) { width: 4px; height: 4px; --x-start: 55vw; --x-end: 58vw; animation-duration: 11s; animation-delay: -21s; }
+        .particle:nth-child(36) { width: 2px; height: 2px; --x-start: 65vw; --x-end: 62vw; animation-duration: 7s; animation-delay: -22s; }
+        .particle:nth-child(37) { width: 3px; height: 3px; --x-start: 75vw; --x-end: 78vw; animation-duration: 13s; animation-delay: -23s; }
+        .particle:nth-child(38) { width: 4px; height: 4px; --x-start: 85vw; --x-end: 82vw; animation-duration: 6s; animation-delay: -24s; }
+        .particle:nth-child(39) { width: 2px; height: 2px; --x-start: 95vw; --x-end: 98vw; animation-duration: 15s; animation-delay: -25s; }
+        .particle:nth-child(40) { width: 3px; height: 3px; --x-start: 5vw; --x-end: 2vw; animation-duration: 8s; animation-delay: -26s; }
+        .particle:nth-child(41) { width: 4px; height: 4px; --x-start: 15vw; --x-end: 18vw; animation-duration: 12s; animation-delay: -27s; }
+        .particle:nth-child(42) { width: 2px; height: 2px; --x-start: 25vw; --x-end: 22vw; animation-duration: 9s; animation-delay: -28s; }
+        .particle:nth-child(43) { width: 3px; height: 3px; --x-start: 35vw; --x-end: 38vw; animation-duration: 11s; animation-delay: -29s; }
+        .particle:nth-child(44) { width: 4px; height: 4px; --x-start: 45vw; --x-end: 42vw; animation-duration: 7s; animation-delay: -30s; }
+        .particle:nth-child(45) { width: 2px; height: 2px; --x-start: 55vw; --x-end: 58vw; animation-duration: 14s; animation-delay: -31s; }
+        .particle:nth-child(46) { width: 3px; height: 3px; --x-start: 65vw; --x-end: 62vw; animation-duration: 10s; animation-delay: -32s; }
+        .particle:nth-child(47) { width: 4px; height: 4px; --x-start: 75vw; --x-end: 78vw; animation-duration: 8s; animation-delay: -33s; }
+        .particle:nth-child(48) { width: 2px; height: 2px; --x-start: 85vw; --x-end: 82vw; animation-duration: 13s; animation-delay: -34s; }
+        .particle:nth-child(49) { width: 3px; height: 3px; --x-start: 95vw; --x-end: 98vw; animation-duration: 6s; animation-delay: -35s; }
+        .particle:nth-child(50) { width: 4px; height: 4px; --x-start: 5vw; --x-end: 2vw; animation-duration: 12s; animation-delay: -36s; }
 
 
         .container {
@@ -230,7 +250,10 @@
         }
 
         .product-card {
-            background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);
+            background: rgba(18, 18, 18, 0.5);
+            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
             border-radius: 15px;
             overflow: hidden;
             display: flex;
@@ -384,6 +407,11 @@
 </head>
 <body>
     <div class="animation-wrapper">
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
+        <div class="particle"></div><div class="particle"></div>
         <div class="particle"></div><div class="particle"></div>
         <div class="particle"></div><div class="particle"></div>
         <div class="particle"></div><div class="particle"></div>
