@@ -4,6 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Прикурят и соседи - Магазин фейерверков</title>
+    <meta name="description" content="Купите фейерверки в магазине 'Прикурят и соседи'. Широкий ассортимент салютов для праздников. Доставка по городу.">
+    <meta name="keywords" content="фейерверки, салюты, пиротехника, праздник, новогодние фейерверки">
+    <meta name="author" content="Прикурят и соседи">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <meta property="og:title" content="Прикурят и соседи - Магазин фейерверков">
+    <meta property="og:description" content="Лучшие фейерверки для ваших праздников!">
+    <meta property="og:image" content="1.png">
+    <meta property="og:url" content="https://prikuriat-sosedi.ru">
+    <meta name="twitter:card" content="summary_large_image">
     <style>
         /* Общие стили */
         :root {
@@ -22,7 +34,7 @@
         }
 
         body {
-            font-family: 'Arial', sans-serif;
+            font-family: 'Roboto', sans-serif;
             line-height: 1.6;
             color: var(--light-color);
             background-color: var(--dark-color);
@@ -137,7 +149,7 @@
 
         /* Главный раздел */
         .hero {
-            height: 90vh;
+            height: 60vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -148,14 +160,14 @@
 
         .hero h1 {
             font-size: 3.2rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.5rem;
             line-height: 1.2;
             color: var(--primary-color);
         }
 
         .hero p {
             font-size: 1.5rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1rem;
         }
 
         .btn {
@@ -199,38 +211,101 @@
         /* Продукты */
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
             gap: 2rem;
         }
 
         .product-card {
-            background: #2a2a2a;
-            border-radius: 10px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);
+            border-radius: 15px;
             overflow: hidden;
-            text-align: center;
-            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            padding: 2rem;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
         }
 
         .product-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 20px rgba(255, 69, 0, 0.6), 0 0 40px rgba(255, 140, 0, 0.4);
         }
 
         .product-card img {
-            max-width: 100%;
-            height: 150px;
+            width: 40%;
+            height: auto;
             object-fit: cover;
-            border-radius: 5px;
+            border-radius: 10px;
+            margin-right: 1.5rem;
+        }
+
+        .product-content {
+            flex: 1;
+        }
+
+        .product-content h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .product-content p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: #e0e0e0;
+        }
+
+        .product-content .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
             margin-bottom: 1rem;
         }
 
-        .product-card h3 {
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
+        .product-content .buy-btn {
+            width: 100%;
+            padding: 0.75rem;
+            font-size: 1.1rem;
+            background: var(--primary-color);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .product-content .buy-btn:hover {
+            background: var(--secondary-color);
         }
 
         /* Контакты */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
         #contact .contact-info {
             text-align: center;
             font-size: 1.2rem;
@@ -238,6 +313,14 @@
 
         #contact .contact-info p {
             margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            padding: 1rem 0;
+            text-align: center;
+            color: var(--light-color);
         }
 
         /* Адаптивность */
@@ -261,6 +344,21 @@
             .navbar ul {
                 padding: 0;
             }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card {
+                flex-direction: column;
+                padding: 1.5rem;
+            }
+
+            .product-card img {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
         }
 
         @media(max-width: 500px) {
@@ -282,7 +380,7 @@
         <div class="particle"></div>
     </div>
     
-    <nav class="navbar">
+    <nav class="navbar" role="navigation">
         <div class="container">
             <a href="#hero" class="logo">Прикурят и соседи</a>
             <ul>
@@ -293,7 +391,7 @@
         </div>
     </nav>
 
-    <header id="hero" class="hero">
+    <header id="hero" class="hero" role="banner">
         <!-- === НОВЫЙ СЛОГАН === -->
         <h1>Сделаем вашу ночь ярче. <br>А сон соседей — короче.</h1>
         <p>Наши фейерверки — лучшее средство от тишины!</p>
@@ -315,39 +413,63 @@
             <div class="product-grid">
                 <!-- Товар 1 -->
                 <div class="product-card">
-                    <img src="https://via.placeholder.com/300x200.png?text=Бабах" alt="Фейерверк 1">
-                    <h3>"Соседский будильник"</h3>
-                    <p>Разбудит всех в радиусе километра. Кофе не понадобится.</p>
+                    <img src="1.png" alt="Изображение фейерверка 'Соседский будильник'">
+                    <div class="product-content">
+                        <h3>"Соседский будильник"</h3>
+                        <p>Разбудит всех в радиусе километра. Кофе не понадобится.</p>
+                        <p class="price">Цена: 1200 руб.</p>
+                        <button class="btn buy-btn" data-product="Соседский будильник">Купить</button>
+                    </div>
                 </div>
                 <!-- Товар 2 -->
                 <div class="product-card">
-                    <img src="https://via.placeholder.com/300x200.png?text=Тыдыщ" alt="Фейерверк 2">
-                    <h3>"Семейный переполох"</h3>
-                    <p>Идеально для тех, кто считает, что на семейных праздниках слишком тихо.</p>
+                    <img src="2.png" alt="Изображение фейерверка 'Семейный переполох'" loading="lazy">
+                    <div class="product-content">
+                        <h3>"Семейный переполох"</h3>
+                        <p>Идеально для тех, кто считает, что на семейных праздниках слишком тихо.</p>
+                        <p class="price">Цена: 1500 руб.</p>
+                        <button class="btn buy-btn" data-product="Семейный переполох">Купить</button>
+                    </div>
                 </div>
                 <!-- Товар 3 -->
                 <div class="product-card">
-                    <img src="https://via.placeholder.com/300x200.png?text=Бум" alt="Фейерверк 3">
-                    <h3>"Свадебный переполох"</h3>
-                    <p>Заглушит крики "Горько!" и любые сомнения родственников.</p>
+                    <img src="3.png" alt="Изображение фейерверка 'Свадебный переполох'" loading="lazy">
+                    <div class="product-content">
+                        <h3>"Свадебный переполох"</h3>
+                        <p>Заглушит крики "Горько!" и любые сомнения родственников.</p>
+                        <p class="price">Цена: 1800 руб.</p>
+                        <button class="btn buy-btn" data-product="Свадебный переполох">Купить</button>
+                    </div>
                 </div>
                 <!-- Товар 4 -->
                 <div class="product-card">
-                    <img src="https://via.placeholder.com/300x200.png?text=Шарах" alt="Фейерверк 4">
-                    <h3>"Корпоративный тимбилдинг"</h3>
-                    <p>Ничто так не сближает коллектив, как совместный запуск салюта.</p>
+                    <img src="4.png" alt="Изображение фейерверка 'Корпоративный тимбилдинг'" loading="lazy">
+                    <div class="product-content">
+                        <h3>"Корпоративный тимбилдинг"</h3>
+                        <p>Ничто так не сближает коллектив, как совместный запуск салюта.</p>
+                        <p class="price">Цена: 2000 руб.</p>
+                        <button class="btn buy-btn" data-product="Корпоративный тимбилдинг">Купить</button>
+                    </div>
                 </div>
                 <!-- Товар 5 -->
                 <div class="product-card">
-                    <img src="https://via.placeholder.com/300x200.png?text=Хлоп" alt="Фейерверк 5">
-                    <h3>"Детский восторг"</h3>
-                    <p>Безопасно, ярко и достаточно громко, чтобы дети забыли про планшеты.</p>
+                    <img src="5.png" alt="Изображение фейерверка 'Детский восторг'" loading="lazy">
+                    <div class="product-content">
+                        <h3>"Детский восторг"</h3>
+                        <p>Безопасно, ярко и достаточно громко, чтобы дети забыли про планшеты.</p>
+                        <p class="price">Цена: 1000 руб.</p>
+                        <button class="btn buy-btn" data-product="Детский восторг">Купить</button>
+                    </div>
                 </div>
                  <!-- Товар 6 -->
                  <div class="product-card">
-                    <img src="https://via.placeholder.com/300x200.png?text=Дыщ-дыщ" alt="Фейерверк 6">
-                    <h3>"Новогодний Апокалипсис"</h3>
-                    <p>После этого салюта бой курантов покажется вам шёпотом.</p>
+                    <img src="6.png" alt="Изображение фейерверка 'Новогодний Апокалипсис'" loading="lazy">
+                    <div class="product-content">
+                        <h3>"Новогодний Апокалипсис"</h3>
+                        <p>После этого салюта бой курантов покажется вам шёпотом.</p>
+                        <p class="price">Цена: 2500 руб.</p>
+                        <button class="btn buy-btn" data-product="Новогодний Апокалипсис">Купить</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -356,6 +478,23 @@
     <section id="contact">
         <div class="container">
             <h2 class="section-title">Заходите на огонёк</h2>
+            <div class="contact-form">
+                <form action="#" method="post">
+                    <div class="form-group">
+                        <label for="name">Имя:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Сообщение:</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Отправить</button>
+                </form>
+            </div>
             <div class="contact-info">
                 <p><strong>Адрес:</strong> г. Где-то, ул. Большая Бабаха, д. 1</p>
                 <p><strong>Часы работы:</strong> Пн-Сб: 10:00 - 20:00 (в новогоднюю ночь - до последнего клиента)</p>
@@ -363,6 +502,31 @@
             </div>
         </div>
     </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Прикурят и соседи. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const buyButtons = document.querySelectorAll('.buy-btn');
+            buyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const product = this.getAttribute('data-product');
+                    alert(`Товар "${product}" добавлен в корзину!`);
+                });
+            });
+
+            const contactForm = document.querySelector('.contact-form form');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Спасибо за сообщение! Мы свяжемся с вами скоро.');
+                this.reset();
+            });
+        });
+    </script>
 
 </body>
 </html>
